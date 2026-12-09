@@ -83,13 +83,13 @@ sub override_known_failures {
 
     $self->record_resultfile('INFO', "name: $targs->{name}\ntest result: $result_args->{status}\ntime: $result_args->{time}\n", %args);
     $self->record_resultfile('output', "$targs->{output}", %args) if defined($targs->{output});
-    $self->record_resultfile('out.bad', "$targs->{outbad}", %args) if defined($targs->{outbad});
+    $self->record_resultfile('out.bad', "$targs->{outbad}", result => 'fail') if defined($targs->{outbad});
     $self->record_resultfile('full', "$targs->{fullog}", %args) if defined($targs->{fullog});
     $self->record_resultfile('dmesg', "$targs->{dmesg}", %args) if defined($targs->{dmesg});
     $self->record_resultfile('mountfail', "$targs->{mountfail}", %args) if defined($targs->{mountfail});
 
     if ($targs->{status} =~ /SOFTFAILED/) {
-        $self->record_soft_failure_result($targs->{failinfo}, force_status => 1, %args) if defined($targs->{failinfo});
+        $self->record_soft_failure_result($targs->{failinfo}, force_status => 1) if defined($targs->{failinfo});
         $self->record_resultfile('bugzilla', "$targs->{bugzilla}", %args) if defined($targs->{bugzilla});
     }
     else {
