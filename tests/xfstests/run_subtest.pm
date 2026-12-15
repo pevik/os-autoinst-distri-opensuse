@@ -89,13 +89,19 @@ sub override_known_failures {
     $self->record_resultfile('mountfail', "$targs->{mountfail}", %args) if defined($targs->{mountfail});
 
     if ($targs->{status} =~ /SOFTFAILED/) {
-        $self->record_soft_failure_result($targs->{failinfo}, force_status => 1) if defined($targs->{failinfo});
+        bmwqemu::fctwarn("pev: 1 before"); # FIXME: debug
+        $self->record_soft_failure_result("ORIG_" . $targs->{failinfo}, force_status => 1, %args) if defined($targs->{failinfo});
+        $self->record_soft_failure_result("NEW_" . $targs->{failinfo}, force_status => 1) if defined($targs->{failinfo});
+        bmwqemu::fctwarn("pev: 1 after"); # FIXME: debug
         $self->record_resultfile('bugzilla', "$targs->{bugzilla}", %args) if defined($targs->{bugzilla});
     }
     else {
         $self->{result} = 'fail';
+        bmwqemu::fctwarn("pev: 2 before"); # FIXME: debug
+        $self->record_resultfile('known', "ORIG2_$targs->{failinfo}", result => 'fail') if defined($targs->{failinfo});
         $self->record_resultfile('known', "$targs->{failinfo}", result => 'fail') if defined($targs->{failinfo});
-        $self->record_resultfile('bugzilla', "$targs->{bugzilla}", %args) if defined($targs->{bugzilla});
+        bmwqemu::fctwarn("pev: 2 after"); # FIXME: debug
+        $self->record_resultfile('bugzilla', "NEW2_$targs->{bugzilla}", %args) if defined($targs->{bugzilla});
     }
 }
 
